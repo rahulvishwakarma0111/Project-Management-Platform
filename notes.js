@@ -1,0 +1,53 @@
+
+
+//  What are JWT?
+ 
+//  JWT stands for JSON Web Token. It is a compact, URL-safe token used for securely transmitting information between parties as a JSON object.
+
+//  JWTs are commonly used for authentication and authorization in web applications.
+
+//  A JWT consists of three parts: Header, Payload, and Signature.
+
+//  The Header typically contains the type of token (JWT) and the signing algorithm.
+
+//  The Payload contains the claims, which are statements about an entity (usually the user) and additional data.
+
+//  The Signature is used to verify that the token has not been altered and is generated using the header, payload, and a secret key.
+
+//  JWTs are often used to authenticate users by including them in HTTP headers, such as the Authorization header.
+
+
+// Theory behind Access Tokens and Refresh Tokens
+
+// Token :- It is a long string of characters which are having two types 
+
+// 1) With Data 
+// 2) Without Data
+
+// There are two main types of tokens used in authentication systems: Access Tokens and Refresh Tokens.
+
+// Access Tokens are short-lived tokens used to access protected resources. They usually contain user information and permissions.
+
+// Refresh Tokens are long-lived tokens used to obtain new access tokens without requiring the user to re-authenticate. They are typically stored securely and used to maintain user sessions.
+
+// As long as user has access token, we can assume user is a authenticated user and they can use our application.
+
+// Access Tokens is usually for 1 Day or a few hours.
+
+// Refresh Tokens can last for several days, weeks, or even months depending on the application's security requirements.
+
+// This access token goes to the client and RefreshToken is saved in database as well.
+
+// Copy of access token is never save in the database, Access Tokens are state-less and only valid for a short period of time.
+
+// Client sends copy of access token to the server and once we check that token on the server then we respond client back with the requested data or action result.
+
+// If the access token is expired, user gets logged out but there is an another mechanism that happened 
+
+// When access token is expired, we send special response, This response can be 401 Unauthorized or timed out
+
+// We design frontend just like that when it receives a 401 Unauthorized response, it can automatically request a new access token using the refresh token without requiring the user to log in again.
+
+// The frontend then uses the new access token to retry the original request, ensuring a seamless user experience without forcing the user to log in again.
+
+// This mechanism allows the application to maintain user sessions securely while minimizing the need for frequent logins, improving both security and user experience.

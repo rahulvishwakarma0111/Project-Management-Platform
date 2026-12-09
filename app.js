@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import healthcheckRoutes from "./src/routes/healthcheck.routes.js";
 
 const app = express();
 
@@ -19,9 +20,9 @@ app.use(cors({
     allowedHeaders: ["Content-Type", "Authorization"],
 }));
 
-app.get("/", (req, res) => {
-    res.send("Hello, World!");
-});
+// Routes Configuration
+
+app.use("/api/v1/healthcheck", healthcheckRoutes);
 
 export default app;
 
