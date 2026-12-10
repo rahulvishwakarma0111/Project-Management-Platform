@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import healthcheckRoutes from "./src/routes/healthcheck.routes.js";
+import authRoutes from "./src/routes/auth.routes.js";
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.use(cors({
 // Routes Configuration
 
 app.use("/api/v1/healthcheck", healthcheckRoutes);
+app.use("/api/v1/auth", authRoutes);
 
 export default app;
 

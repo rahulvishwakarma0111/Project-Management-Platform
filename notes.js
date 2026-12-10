@@ -51,3 +51,18 @@
 // The frontend then uses the new access token to retry the original request, ensuring a seamless user experience without forcing the user to log in again.
 
 // This mechanism allows the application to maintain user sessions securely while minimizing the need for frequent logins, improving both security and user experience.
+
+
+// Register :-
+
+// During registration, the user provides necessary information such as username, email, full name, and password.
+
+//  Validate the provided user information, such as checking if the email is in the correct format and if the password meets security requirements.
+
+// Check if the email is already registered to prevent duplicate accounts.
+
+// Hash the user's password before storing it in the database to ensure security.
+
+// Saved new user record is not a direct process, we need to generate the access token, refresh token, also temporary token and then we have to send email to the user as well. 
+
+// After verification, we send response back to the request indicating the success or failure of the registration process.

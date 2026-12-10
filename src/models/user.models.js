@@ -33,7 +33,7 @@ const userSchema = new Schema({
     },
     fullName: {
         type: String,
-        required: true,
+        // required: true,
         trim: true
     },
     password: {
@@ -62,24 +62,23 @@ const userSchema = new Schema({
 
 }, { timestamps: true });
 
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () {
 
     if (!this.isModified("password")) {
-        return next();
+        return;
     }
 
-    this.password = await bcrypt.hash(this.password, 10)
-    next();
+    this.password = await bcrypt.hash(this.password, 10);
 
     // This pre-save hook ensures that the password is hashed before saving the user document.
 
     // It checks if the password field has been modified, and if so, it hashes the new password before saving.
 
-    // If the password has not been modified, the hook simply calls next() to continue with the save operation.
+    // If the password has not been modified, the hook returns without hashing it again.
 
     // Else the password has been modified, and it will be hashed before saving.
 
-    // The next() function is called to proceed with the save operation after the pre-save hook has completed.
+    // Mongoose waits for the async hook to complete before proceeding with the save operation.
 
     // This ensures that the password is never stored in plain text in the database.
 });
@@ -163,14 +162,13 @@ export const User = mongoose.model("User", userSchema);
 
 // Example of a pre-save hook
 
-// userSchema.pre("save", async function(next) {
+// userSchema.pre("save", async function() {
 //     // Perform actions before saving the user document
 //     // For example, you can hash the password here
 //     if (this.isModified("password")) {
 //         const salt = await bcrypt.genSalt(10);
 //         this.password = await bcrypt.hash(this.password, salt);
 //     }
-//     next();
 // });
 
 // Example of a post-save hook
