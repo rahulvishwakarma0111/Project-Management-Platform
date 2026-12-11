@@ -66,3 +66,7 @@
 // Saved new user record is not a direct process, we need to generate the access token, refresh token, also temporary token and then we have to send email to the user as well. 
 
 // After verification, we send response back to the request indicating the success or failure of the registration process.
+
+
+
+// Custom Validation :-
