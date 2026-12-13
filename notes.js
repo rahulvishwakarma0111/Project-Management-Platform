@@ -70,3 +70,48 @@
 
 
 // Custom Validation :-
+
+// Custom validation involves creating specific rules and checks for user input beyond the basic validation provided by the framework or library.
+
+// There are three main steps involved in custom validation:
+
+// 1) Middleware 
+// 2) Validation
+// 3) Routes
+
+// Middleware exist so we can just calculate all these errors and pass it on so that somebody can actually get all the errors 
+
+// Validation step involves defining the specific rules and checks for the user input, such as required fields, format constraints, and custom logic.
+
+// Routes step involves integrating the middleware and validation logic into the application's routes, ensuring that incoming requests are properly validated before reaching the route handlers.
+
+
+// Login :- 
+
+// During login, the user provides their credentials, typically email and password.
+
+// Validate the provided credentials to ensure they meet the required format and constraints.
+
+// Check if the user exists in the database based on the provided email.
+
+// Compare the provided password with the stored hashed password to authenticate the user.
+
+// If authentication is successful, send the access token and refresh token in cookies to the client for maintaining the session.
+
+// Express doesn't have cookies access directly by default, so we need to use middleware like `cookie-parser` to handle cookies in requests and responses.
+
+// cookie-parser package is used to parse cookies attached to the client request object, making it easier to access and manipulate (write or read) cookies within Express routes and middleware.
+
+
+
+// Auth Middleware :-
+
+// Authentication middleware is used to protect routes that require the user to be logged in.
+
+// It typically checks for the presence of an access token in the request cookies or headers.
+
+// The middleware verifies the token's validity and extracts the user information from it.
+
+// If the token is valid, the middleware allows the request to proceed to the route handler.
+
+// If the token is missing or invalid, the middleware responds with an appropriate error, preventing unauthorized access.

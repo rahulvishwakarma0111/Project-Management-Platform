@@ -54,7 +54,7 @@ const registerUser = asyncHandler(async (req, res, next) => {
     // Our part is all done on server side, Now we need to send an email, So the same token can be sent to user itself for email verification, That's the final part
 
     const verificationUrl = `${req.protocol}://${req.get('host')}/api/v1/auth/verify-email?token=${unHashedToken}`;
-    
+
     await sendEmail({
         email: user?.email,
         subject: "Please verify your email",
@@ -81,4 +81,40 @@ const registerUser = asyncHandler(async (req, res, next) => {
 
 })
 
-export { registerUser };
+
+const loginUser = asyncHandler(async (req, res, next) => {
+
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+        throw new ApiError(400, "Email and password are required");
+    }
+
+    const user = await User.findOne({ email: email });
+
+    if (!user) {
+        throw new ApiError(404, "User not found");
+    }
+
+    const isPasswordValid = await user.isPasswordValid(password);
+
+    if (!isPasswordValid) {
+        throw new ApiError(401, "Invalid password");
+    }
+
+    const { accessToken, refreshToken } = await generateAccessAndRefreshTokens(user._id);
+
+    const loggedInUser = await User.findById(user._id).select("-password -refreshToken -emailVerificationToken -emailVerificationTokenExpiry");
+
+    const options = {
+        httpOnly: true,
+        secure: true,
+    }
+
+    return res.status(200)
+        .cookie("accessToken", accessToken, options)
+        .cookie("refreshToken", refreshToken, options)
+        .json(new ApiResponse(200, "User logged in successfully", loggedInUser));
+})
+
+export { registerUser, loginUser };
